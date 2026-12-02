@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Jam board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Jam board home"><span class="brand-mark">♪</span><span>burnt butter <b>jam board</b></span></a>
+    <div class="top-actions"><span id="save-state" class="save-state"><i></i> Saved on this device</span><button class="button button-quiet" id="backup-button">Export backup</button><button class="button button-quiet" id="import-button">Import backup</button><input id="backup-file" type="file" accept="application/json" hidden></div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div><p class="eyebrow">LIVE SESSION · <span id="event-date">YOUR EVENT</span></p><h1 id="event-title">The room is yours.</h1><p class="subhead">A clear view of who’s here, who’s up next, and who’s had their turn.</p></div>
+      <div class="intro-actions"><button id="add-button" class="button button-dark"><span>＋</span> Add latecomer</button><label class="button button-outline upload-label">↑ Import attendee CSV<input id="csv-file" type="file" accept=".csv,text/csv"></label></div>
+    </section>
+    <section class="stats" aria-label="Session summary">
+      <div class="stat"><span class="stat-icon icon-sun">◉</span><div><b id="stat-here">0</b><small>HERE TO PLAY</small></div></div>
+      <div class="stat"><span class="stat-icon icon-next">↗</span><div><b id="stat-next">—</b><small>UP NEXT</small></div></div>
+      <div class="stat"><span class="stat-icon icon-done">✓</span><div><b id="stat-done">0</b><small>HAD A TURN</small></div></div>
+      <div class="stat stat-note"><span class="stat-icon icon-note">♫</span><div><b id="stat-late">0</b><small>LATE ARRIVALS</small></div></div>
+    </section>
+    <div class="board-heading"><div><p class="eyebrow">THE LINEUP</p><h2>Ready when you are<span class="period">.</span></h2></div><div class="board-controls"><label class="toggle-row"><input type="checkbox" id="show-secondary"><span class="switch"></span><span>Show secondary instruments</span></label><div class="legend"><span><i class="dot dot-ready"></i> Waiting</span><span><i class="dot dot-up"></i> Up next</span><span><i class="dot dot-done"></i> Played</span></div></div></div>
+    <div id="board" class="board"></div>
+    <section id="secondary-wrap" class="secondary-wrap" hidden><div class="secondary-heading"><div><p class="eyebrow">ALSO PLAYS</p><h2>Secondary instruments<span class="period">.</span></h2></div><p>Players appear here in addition to their primary instrument.</p></div><div id="secondary-board" class="board secondary-board"></div></section>
+    <footer><span>Made for keeping the music moving.</span><button id="reset-button" class="text-button">Clear this session</button></footer>
+  </main>
+  <dialog id="attendee-dialog"><form id="attendee-form" method="dialog"><div class="dialog-head"><div><p class="eyebrow">NEW PLAYER</p><h2>Add to the lineup</h2></div><button type="button" class="close-button" id="close-dialog" aria-label="Close">×</button></div><label>First name<input name="name" required maxlength="48" placeholder="e.g. Alex" autocomplete="off"></label><label>Primary instrument<select name="instrument" required><option value="">Choose an instrument</option><option>Vocals</option><option>Guitar</option><option>Bass</option><option>Drums</option><option>Keys</option><option>Horns</option><option>Other</option></select></label><label>Secondary instruments <span class="optional">optional · separate with commas</span><input name="secondary" maxlength="120" placeholder="e.g. Keys, Vocals" autocomplete="off"></label><fieldset><legend>Ticket</legend><label class="radio"><input type="radio" name="source" value="Pre-purchased" checked><span>Pre-purchased</span></label><label class="radio"><input type="radio" name="source" value="Door"><span>Door</span></label></fieldset><div class="dialog-actions"><button type="button" class="button button-outline" id="cancel-dialog">Cancel</button><button class="button button-dark" type="submit">Add player</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
