@@ -12,13 +12,13 @@ This folder can be deployed as a static site to GitHub Pages, Cloudflare Pages, 
 
 ## Data and privacy
 
-The active session is saved in `localStorage` in the browser that is running the app. Refreshing the page keeps the session, but browser storage is device and browser specific; it does not sync across staff devices. Use **Export backup** and **Import backup** to carry the live state between browsers or save a copy. The app imports only first name, primary/secondary instruments, ticket source, event name, and checked-in status. It generates synthetic surnames locally to show a last initial; it never reads or stores attendee surnames, buyer details, email, mobile, order IDs, or payment information. Data stays in that browser and is not sent to the hosting provider by the app.
+The active session is saved in `localStorage` in the browser that is running the app. Refreshing the page keeps the session, but browser storage is device and browser specific; it does not sync across staff devices. Use **Export backup** and **Import backup** to carry the live state between browsers or save a copy. The app imports first name, primary/secondary instruments, event name, and checked-in status. It generates synthetic surnames locally to show a last initial; it never reads or stores attendee surnames, buyer details, email, mobile, order IDs, or payment information. Data stays in that browser and is not sent to the hosting provider by the app.
 
 Because this is a static app, browser data can be cleared by the user or browser. Export a backup if the session is important.
 
 ## Import format
 
-Use the CSV export from Humanitix. Rows marked `Checked in` are included when their primary instrument is Guitar, Drums, Bass, or Keys. Other instrument categories and attendees without a tracked primary instrument are skipped. The app recognizes `First name`, `Primary Instrument`, and `Secondary Instrument(s)`. Imported attendees start in Waiting status. Add a late arrival with **＋ Add player** at the bottom of their primary instrument column.
+Use the CSV export from Humanitix. Rows marked `Checked in` are included when their primary instrument is Guitar, Drums, Bass, or Keys. Other instrument categories and attendees without a tracked primary instrument are skipped. The app recognizes `First name`, `Primary Instrument`, and `Secondary Instrument(s)`. Imported attendees start in Waiting status. Add a late arrival with **＋ Add player** at the bottom of their primary instrument column, type their name, then press Enter or the check button.
 
 ## Session controls
 

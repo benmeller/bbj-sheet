@@ -9,3 +9,53 @@
 .boards-scroll{width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;border-radius:11px}.board-wrap{width:max(100%,1120px);overflow:visible}.board-wrap.has-secondary{border-radius:11px 11px 0 0}.secondary-wrap{width:max(100%,1120px)}.secondary-heading{width:100%;height:42px;display:flex;align-items:center;padding:0 13px;font:700 12px var(--font);letter-spacing:.25px;color:#344b39;background:#edf2eb;border:1px solid #d5ddd3;border-top:4px solid #45634c;border-bottom:0}.secondary-wrap .board-wrap{border-radius:0 0 11px 11px;border-top:0}.secondary-board .instrument-column{border-right-color:#dbe1d9}.secondary-board .instrument-column:last-child{border-right:0}.last-initial{font-weight:700;color:#536b58}.player-info{gap:6px}
 .last-initial{color:inherit;font-weight:500}
 .add-player-row{display:flex;align-items:center;gap:7px;width:100%;height:43px;padding:0 12px;border:0;border-top:1px dashed #d5ddd3;background:#fafbf9;color:#5b6d5d;text-align:left;font:600 11px var(--font);cursor:pointer}.add-player-row:hover{background:#f0f5ee;color:#2d5738}.add-player-row span{display:grid;place-items:center;width:20px;height:20px;border:1px solid #cdd8ca;border-radius:50%;font-size:15px}.inline-add-form{display:grid;grid-template-columns:minmax(60px,1fr) 96px 44px 26px;align-items:center;gap:4px;padding:5px 6px;background:#f1f5ef;border-top:1px solid #d5ddd3;min-height:49px}.inline-add-form input,.inline-add-form select{min-width:0;width:100%;height:34px;padding:0 7px;border:1px solid #d1dbce;border-radius:6px;background:white;font:10px var(--font);color:#2d332c}.inline-add-form input:focus,.inline-add-form select:focus{outline:2px solid #c4ddbc;border-color:#8dad88}.inline-add-submit,.inline-add-cancel{height:34px;border:1px solid #c9d7c5;border-radius:6px;background:#fff;color:#34563a;font:700 10px var(--font);cursor:pointer}.inline-add-submit{background:#e8f3e5}.inline-add-cancel{font-size:16px;color:#70766e}.button-undo{background:#fff;border-color:#d4ddd3;color:#39493b}.button-undo:not(:disabled):hover{background:#eef4ed}.button-undo:disabled{opacity:.45;cursor:not-allowed}
+
+/* Cohesive lineup toolbar and compact status key. */
+.shell{padding-top:30px}
+.board-heading{align-items:center;gap:20px;padding:0 0 12px;border-bottom:1px solid #dce2d9;margin-bottom:13px}
+.board-title{flex:0 0 auto}
+.board-title .eyebrow{margin-bottom:3px}
+.board-heading h2{font-size:21px}
+.board-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.control-actions,.control-display{display:flex;align-items:center;gap:8px;padding:6px;background:#eaf0e8;border:1px solid #d9e2d6;border-radius:11px}
+.control-actions .button{min-height:38px;border-radius:8px;padding:8px 13px;font-size:11px}
+.control-actions .button-undo{background:#fff;border-color:#d6ded4}
+.control-actions .button-complete-next{background:#dcebd8;border-color:#c6dac1;color:#31533a}
+.control-actions .button-complete-next:not(:disabled):hover{background:#d1e4cc}
+.control-display{gap:12px;padding:6px 10px;background:#f7f9f6}
+.toggle-row{position:relative;gap:8px;padding-right:12px;border-right:1px solid #dce2d9;color:#455346;font-size:11px;font-weight:600}
+.toggle-row input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle-row .switch{position:relative;width:30px;height:17px;flex:0 0 30px;border-radius:20px;background:#cbd2c9;transition:background .16s}
+.toggle-row .switch::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #26342830;transition:transform .16s}
+.toggle-row input:checked+.switch{background:#426849}
+.toggle-row input:checked+.switch::after{transform:translateX(13px)}
+.toggle-row input:focus-visible+.switch{outline:2px solid #739b76;outline-offset:2px}
+.legend{gap:5px;font-size:10px}
+.legend span{gap:5px;padding:6px 8px;border:1px solid #e0e5de;border-radius:7px;background:#fff;color:#515b51}
+.legend .dot{width:9px;height:9px;border-radius:3px}
+footer{align-items:center;gap:12px;flex-wrap:wrap}
+.footer-actions{display:flex;align-items:center;justify-content:flex-end;gap:13px;flex-wrap:wrap}
+.footer-actions .save-state{margin-right:2px}
+@media(max-width:900px){.board-heading{align-items:flex-start;flex-direction:column;gap:9px}.board-controls{justify-content:flex-start;width:100%}}
+@media(max-width:700px){.shell{padding-top:20px}.board-controls{align-items:flex-start;flex-direction:column}.control-actions,.control-display{width:100%;flex-wrap:wrap}.control-actions .button{flex:1}.control-display{justify-content:space-between}.legend{flex-wrap:wrap}.footer-actions{justify-content:flex-start}.board-heading{padding-bottom:10px}}
+
+/* Inline add: one focused name field and a clear submit affordance. */
+.inline-add-form{grid-template-columns:minmax(0,1fr) 36px;gap:7px;min-height:52px;padding:7px 9px;background:#f7f9f6;border-top:1px solid #e0e6de}
+.inline-add-form input{height:36px;padding:0 10px;border-color:#ccd7ca;border-radius:7px;font:11px var(--font)}
+.inline-add-form input::placeholder{color:#7b847a}
+.inline-add-submit{width:36px;height:36px;border-color:#c7d9c4;border-radius:8px;background:#e3f0df;color:#34583b;font-size:16px}
+.inline-add-submit:hover{background:#d4e8ce;border-color:#aacaa4}
+.add-player-row{justify-content:flex-start;height:39px;padding:0 14px;border-top:1px solid #edf0ec;background:transparent;color:#b5bcb4}
+.add-player-row:hover{background:#f7f9f6;color:#7e8b7d}
+.add-player-row span{width:20px;height:20px;border:0;border-radius:5px;font:400 20px/1 var(--font);color:inherit;opacity:.8}
+.add-player-row{justify-content:center;padding:0}
+
+/* Seamless quick-add row: integrated field and quiet submit affordance. */
+.inline-add-form{grid-template-columns:minmax(0,1fr) 32px;gap:4px;padding:4px 9px;background:#f7f9f6;border-top:1px solid #edf0ec}
+.inline-add-form input{height:36px;padding:0 4px;border:1px solid transparent;border-radius:0;background:transparent;box-shadow:none;font:12px var(--font);color:#344137}
+.inline-add-form input:focus{outline:0;border-color:transparent;box-shadow:none}
+.inline-add-form:focus-within{background:#f3f7f1}
+.inline-add-form input::placeholder{color:#a0aaa0}
+.inline-add-submit{width:32px;height:32px;border:0;border-radius:6px;background:transparent;color:#89968a;font-size:0;box-shadow:none}
+.inline-add-submit::before{content:"↵";font:500 16px/1 var(--font)}
+.inline-add-submit:hover{background:#e8f0e5;color:#45664a}

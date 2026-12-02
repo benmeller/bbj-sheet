@@ -11,19 +11,16 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="Jam board home"><span class="brand-mark">♪</span><span>burnt butter <b>jam board</b></span></a>
-    <div class="top-actions"><span id="save-state" class="save-state"><i></i> Saved on this device</span><button class="button button-quiet" id="backup-button">Export backup</button><button class="button button-quiet" id="import-button">Import backup</button><input id="backup-file" type="file" accept="application/json" hidden></div>
-  </header>
+  <input id="backup-file" type="file" accept="application/json" hidden>
   <main class="shell">
     <section class="intro">
-      <div><p class="eyebrow">LIVE SESSION · <span id="event-date">YOUR EVENT</span></p><h1 id="event-title">The room is yours.</h1><p class="subhead">Guitar · Drums · Bass · Keys</p></div>
+      <div class="intro-title"><h1 id="event-title">The room is yours.</h1><span id="event-date" hidden>YOUR EVENT</span></div>
       <div class="intro-actions"><button type="button" id="csv-import-button" class="button button-outline upload-label">↑ Import attendee CSV</button><input id="csv-file" type="file" accept=".csv,text/csv" hidden></div>
     </section>
-    <div class="board-heading"><div><p class="eyebrow">THE LINEUP</p><h2>Attendees</h2></div><div class="board-controls"><button type="button" id="undo-button" class="button button-undo" disabled>↶ Undo</button><button type="button" id="complete-next-button" class="button button-complete-next" disabled>Mark all Next as done</button><label class="toggle-row"><input type="checkbox" id="show-secondary"><span class="switch"></span><span>Show secondary instruments</span></label><div class="legend"><span><i class="dot dot-ready"></i> Waiting</span><span><i class="dot dot-up"></i> Up next</span><span><i class="dot dot-done"></i> Played</span></div></div></div>
+    <div class="board-heading"><div class="board-title"><p class="eyebrow">THE LINEUP</p><h2>Attendees</h2></div><div class="board-controls"><div class="control-actions"><button type="button" id="undo-button" class="button button-undo" disabled>↶ Undo</button><button type="button" id="complete-next-button" class="button button-complete-next" disabled>Mark all Next as done</button></div><div class="control-display"><label class="toggle-row"><input type="checkbox" id="show-secondary"><span class="switch"></span><span>Secondary</span></label></div></div></div>
     <div id="boards-scroll" class="boards-scroll"><div id="primary-board-wrap" class="board-wrap"><div id="board" class="board"></div></div>
     <section id="secondary-wrap" class="secondary-wrap" hidden><div class="secondary-heading">Secondary instruments</div><div class="board-wrap"><div id="secondary-board" class="board secondary-board"></div></div></section></div>
-    <footer><span>Made for keeping the music moving.</span><button id="reset-button" class="text-button">Clear this session</button></footer>
+    <footer><span>Made for keeping the music moving.</span><div class="footer-actions"><span id="save-state" class="save-state"><i></i> Saved on this device</span><button class="text-button" id="backup-button">Export backup</button><button class="text-button" id="import-button">Import backup</button><button id="reset-selections-button" class="text-button">Reset selections</button><button id="reset-button" class="text-button">Clear this session</button></div></footer>
   </main>
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
