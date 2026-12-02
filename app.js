@@ -13,7 +13,7 @@ let toastTimer;
 const doneTimers = new Map();
 for(const attendee of state.attendees)for(const instrument of attendee.playedInstruments)if(!attendee.settledInstruments.includes(instrument))scheduleDone(attendee,instrument,Math.max(0,1000-(Date.now()-(attendee.doneAtByInstrument[instrument]||Date.now()))));
 
-function loadState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{attendees:[],title:'The Burnt Butter Jam',event:'YOUR EVENT',showSecondary:false,nextId:null}}catch{return{attendees:[],title:'The Burnt Butter Jam',event:'YOUR EVENT',showSecondary:false,nextId:null}}}
+function loadState(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{attendees:[],title:'The Burnt Butter Jam',event:'YOUR EVENT',secondaryCollapsed:false,nextId:null}}catch{return{attendees:[],title:'The Burnt Butter Jam',event:'YOUR EVENT',secondaryCollapsed:false,nextId:null}}}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));document.querySelector('#save-state').innerHTML='<i></i> Saved on this device';}
 function id(){return crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random()}`}
 function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -33,9 +33,13 @@ function render(){
   document.querySelector('#undo-button').title=state.undoStack.length?`Undo: ${state.undoStack.at(-1).label}`:'Nothing to undo';
   state.nextByInstrument=normalizeNextSelections(state.nextByInstrument,state.attendees);
   document.querySelector('#complete-next-button').disabled=!Object.entries(state.nextByInstrument).some(([instrument,nextId])=>state.attendees.some(a=>a.id===nextId&&playsInstrument(a,instrument)&&!hasPlayed(a,instrument)));
-  document.querySelector('#show-secondary').checked=!!state.showSecondary;
-  document.querySelector('#secondary-wrap').hidden=!state.showSecondary;
-  document.querySelector('#primary-board-wrap').classList.toggle('has-secondary',!!state.showSecondary);
+  const secondaryCollapsed=!!state.secondaryCollapsed;
+  document.querySelector('#secondary-toggle').setAttribute('aria-expanded',String(!secondaryCollapsed));
+  document.querySelector('#secondary-toggle').setAttribute('aria-label',`${secondaryCollapsed?'Expand':'Collapse'} secondary instruments`);
+  const secondaryContent=document.querySelector('#secondary-board-wrap');
+  secondaryContent.classList.toggle('is-collapsed',secondaryCollapsed);
+  secondaryContent.inert=secondaryCollapsed;
+  document.querySelector('#primary-board-wrap').classList.toggle('has-secondary',!secondaryCollapsed);
   board.innerHTML=renderColumns(state.attendees.filter(a=>!a.secondaryView),'primary');
   secondaryBoard.innerHTML=renderColumns(state.attendees.flatMap(a=>a.secondary.map(instrument=>({...a,instrument,secondaryView:true}))),'secondary');
   document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>act(button.dataset.action,button.dataset.id,button.dataset.instrument)));
@@ -64,7 +68,7 @@ function importCSV(file){const reader=new FileReader();reader.onload=()=>{try{co
 document.querySelector('#csv-import-button').addEventListener('click',()=>document.querySelector('#csv-file').click());
 document.querySelector('#csv-file').addEventListener('change',e=>{if(e.target.files[0])importCSV(e.target.files[0])});
 document.querySelector('#undo-button').addEventListener('click',undoLast);
-document.querySelector('#show-secondary').addEventListener('change',e=>{state.showSecondary=e.target.checked;save();render()});
+document.querySelector('#secondary-toggle').addEventListener('click',()=>{state.secondaryCollapsed=!state.secondaryCollapsed;save();render()});
 document.querySelector('#complete-next-button').addEventListener('click',()=>{const selected=Object.entries(state.nextByInstrument).map(([instrument,playerId])=>({instrument,attendee:state.attendees.find(a=>a.id===playerId&&playsInstrument(a,instrument)&&!hasPlayed(a,instrument))})).filter(x=>x.attendee);if(!selected.length)return;pushUndo('Marked all Next players done');for(const {instrument,attendee} of selected){attendee.playedInstruments.push(instrument);attendee.doneAtByInstrument[instrument]=Date.now();attendee.settledInstruments=attendee.settledInstruments.filter(s=>s!==instrument);if(instrument===attendee.primaryInstrument)attendee.status='done';delete state.nextByInstrument[instrument]}save();render();for(const {instrument,attendee} of selected)scheduleDone(attendee,instrument)});
 document.querySelector('#reset-selections-button').addEventListener('click',()=>{if(!state.attendees.length)return;pushUndo('Reset all selections');for(const timer of doneTimers.values())clearTimeout(timer);doneTimers.clear();state.nextByInstrument={};for(const attendee of state.attendees){attendee.playedInstruments=[];attendee.settledInstruments=[];attendee.doneAtByInstrument={};attendee.status='waiting'}save();render();toast('Selections reset; attendee list kept')});
 document.querySelector('#backup-button').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='jam-board-backup.json';link.click();URL.revokeObjectURL(link.href);toast('Backup downloaded')});
