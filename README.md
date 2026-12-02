@@ -18,12 +18,13 @@ Because this is a static app, browser data can be cleared by the user or browser
 
 ## Import format
 
-Use the CSV export from Humanitix. Rows marked `Checked in` are included when their primary instrument is Guitar, Drums, Bass, or Keys. Other instrument categories and attendees without a tracked primary instrument are skipped. The app recognizes `First name`, `Primary Instrument`, and `Secondary Instrument(s)`. Imported attendees start in Waiting status. Add players who arrive later with **Add latecomer**.
+Use the CSV export from Humanitix. Rows marked `Checked in` are included when their primary instrument is Guitar, Drums, Bass, or Keys. Other instrument categories and attendees without a tracked primary instrument are skipped. The app recognizes `First name`, `Primary Instrument`, and `Secondary Instrument(s)`. Imported attendees start in Waiting status. Add a late arrival with **＋ Add player** at the bottom of their primary instrument column.
 
 ## Session controls
 
 - **Next** highlights one active player per instrument group; a player can only be selected in one group at a time.
 - **Mark all Next as done** completes the selected player in each instrument group together.
 - **Done** marks a player green for that instrument, then moves them to the bottom of that instrument list after one second, alphabetized with the other completed players. **Undo** returns them to the active list for that instrument.
+- The **Undo** button reverses the last lineup change, including imports, additions, Next, Done, bulk completion, and clearing the session. Up to 30 actions are kept in browser storage.
 - Secondary instrument listings track their own Next and Done state. A green or yellow dot shows when that player has played or is up next on another instrument. Both tables share one horizontal scroll area.
 - **Clear this session** removes current progress from this browser after a confirmation.
