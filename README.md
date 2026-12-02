@@ -18,11 +18,11 @@ Because this is a static app, browser data can be cleared by the user or browser
 
 ## Import format
 
-Use the CSV export from Humanitix. Rows marked `Checked in` are included. The app recognizes `First name`, `Primary Instrument`, `Secondary Instrument(s)`, and related `Other` fields. If the export includes `Sales Channel` or a ticket type indicating box office/door, those attendees are labeled Door; other imported tickets are labeled Pre-purchased. Imported attendees start in Waiting status. Add players who arrive later with **Add latecomer**.
+Use the CSV export from Humanitix. Rows marked `Checked in` are included when their primary instrument is Guitar, Drums, Bass, or Keys. Other instrument categories and attendees without a tracked primary instrument are skipped. The app recognizes `First name`, `Primary Instrument`, and `Secondary Instrument(s)`. Imported attendees start in Waiting status. Add players who arrive later with **Add latecomer**.
 
 ## Session controls
 
-- **Set next** highlights one active player per primary instrument group, ready for the next round. Vox and Horns are included in Other.
+- **Next** highlights one active player per primary instrument group, ready for the next round.
 - **Played** moves a player to the completed state; **Restore** brings them back.
 - Secondary instrument listings are additional views of the same attendee, so status changes apply in both sections.
 - **Clear this session** removes current progress from this browser after a confirmation.
