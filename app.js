@@ -20,12 +20,7 @@ function normalizeSecondary(value,other){let parts=(value||'').split(/[,;|]/).ma
 function render(){
   document.querySelector('#event-title').textContent=state.title||'The room is yours.';
   document.querySelector('#event-date').textContent=state.event||'YOUR EVENT';
-  const active=state.attendees.filter(a=>a.status!=='done');
-  document.querySelector('#stat-here').textContent=active.length;
   for(const [instrument,nextId] of Object.entries(state.nextByInstrument))if(!state.attendees.some(a=>a.id===nextId&&a.instrument===instrument&&a.status!=='done'))delete state.nextByInstrument[instrument];
-  document.querySelector('#stat-next').textContent=Object.keys(state.nextByInstrument).length;
-  document.querySelector('#stat-done').textContent=state.attendees.filter(a=>a.status==='done').length;
-  document.querySelector('#stat-late').textContent=state.attendees.filter(a=>a.late).length;
   document.querySelector('#show-secondary').checked=!!state.showSecondary;
   document.querySelector('#secondary-wrap').hidden=!state.showSecondary;
   board.innerHTML=renderColumns(state.attendees.filter(a=>!a.secondaryView),'primary');
