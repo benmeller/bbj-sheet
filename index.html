@@ -3,11 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#f7f7f5">
   <title>Jam board</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,14 +13,18 @@
   <main class="shell">
     <section class="intro">
       <div class="intro-title"><h1 id="event-title">The room is yours.</h1><span id="event-date" hidden>YOUR EVENT</span></div>
-      <div class="intro-actions"><button type="button" id="csv-import-button" class="button button-outline upload-label">↑ Import attendee CSV</button><input id="csv-file" type="file" accept=".csv,text/csv" hidden></div>
+      <div class="intro-actions"><button type="button" id="complete-next-button" class="button button-complete-next" disabled>Mark all Next as done</button><button type="button" id="undo-button" class="button button-undo" disabled><svg class="undo-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M7 5 3.5 8.5 7 12"/><path d="M4 8.5h7a5 5 0 1 1 0 10"/></svg><span>Undo</span></button><button type="button" id="redo-button" class="button button-undo" disabled><svg class="undo-icon redo-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m13 5 3.5 3.5L13 12"/><path d="M16 8.5H9a5 5 0 1 0 0 10"/></svg><span>Redo</span></button><div class="utility-menu"><button type="button" class="button utility-menu-trigger" aria-label="More actions" title="More actions" aria-haspopup="true" aria-expanded="false" aria-controls="utility-menu-panel"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button><div class="utility-menu-panel" id="utility-menu-panel" role="menu" hidden><span id="save-state" class="save-state"><i></i> Saved on this device</span><div class="theme-setting" role="none"><span>Dark mode</span><button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-label="Dark mode" aria-checked="false"><span class="theme-icon theme-sun" aria-hidden="true">☼</span><span class="theme-icon theme-moon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M12.8 10.2A5.7 5.7 0 0 1 5.7 3.1a5.8 5.8 0 1 0 7.1 7.1Z"/></svg></span></button></div><hr class="utility-menu-divider"><button class="text-button" id="csv-menu-import" role="menuitem" hidden>Import attendee CSV</button><button class="text-button" id="backup-button" role="menuitem">Export backup</button><button class="text-button" id="import-button" role="menuitem">Import backup</button><button id="reset-selections-button" class="text-button" role="menuitem">Reset selections</button><button id="reset-button" class="text-button" role="menuitem">Clear this session</button></div></div></div><input id="csv-file" type="file" accept=".csv,text/csv" hidden>
     </section>
-    <div class="board-heading"><div class="board-title"><p class="eyebrow">THE LINEUP</p><h2>Attendees</h2></div><div class="board-controls"><div class="control-actions"><button type="button" id="undo-button" class="button button-undo" disabled>↶ Undo</button><button type="button" id="complete-next-button" class="button button-complete-next" disabled>Mark all Next as done</button></div></div></div>
-    <div id="boards-scroll" class="boards-scroll"><div id="primary-board-wrap" class="board-wrap"><div id="board" class="board"></div></div>
-    <section id="secondary-wrap" class="secondary-wrap"><button type="button" id="secondary-toggle" class="secondary-heading" aria-expanded="true" aria-controls="secondary-board-wrap"><span class="secondary-heading-label">Secondary instruments <svg class="secondary-chevron" aria-hidden="true" viewBox="0 0 12 12"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg></span></button><div id="secondary-board-wrap" class="secondary-collapse"><div class="board-wrap"><div id="secondary-board" class="board secondary-board"></div></div></div></section></div>
-    <footer><span>Made for keeping the music moving.</span><div class="footer-actions"><span id="save-state" class="save-state"><i></i> Saved on this device</span><button class="text-button" id="backup-button">Export backup</button><button class="text-button" id="import-button">Import backup</button><button id="reset-selections-button" class="text-button">Reset selections</button><button id="reset-button" class="text-button">Clear this session</button></div></footer>
+    <div class="board-heading"></div>
+    <div id="board-stage" class="board-stage"><button type="button" id="csv-dropzone" class="csv-dropzone"><span class="dropzone-icon" aria-hidden="true">⇧</span><strong>Import attendee CSV</strong><span>Drag and drop a Humanitix CSV here, or click to choose a file.</span></button><div id="boards-scroll" class="boards-scroll"><div id="primary-board-wrap" class="board-wrap"><div id="board" class="board"></div></div>
+    <section id="secondary-wrap" class="secondary-wrap"><button type="button" id="secondary-toggle" class="secondary-heading" aria-expanded="true" aria-controls="secondary-board-wrap"><span class="secondary-heading-label">Secondary instruments <svg class="secondary-chevron" aria-hidden="true" viewBox="0 0 12 12"><path d="m2.5 4.5 3.5 3 3.5-3"/></svg></span></button><div id="secondary-board-wrap" class="secondary-collapse"><div class="board-wrap"><div id="secondary-board" class="board secondary-board"></div></div></div></section></div></div>
   </main>
   <div id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+    }
+  </script>
 </body>
 </html>
