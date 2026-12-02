@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bbj-jam-board-v1';
+const CACHE_NAME = 'bbj-jam-board-v2';
 const APP_FILES = ['./', './index.html', './styles.css', './app.js', './logo.png'];
 
 self.addEventListener('install', event => {
