@@ -23,6 +23,7 @@ Use the CSV export from Humanitix. Rows marked `Checked in` are included when th
 ## Session controls
 
 - **Next** highlights one active player per primary instrument group, ready for the next round.
+- **Mark all Next as done** completes the selected player in each instrument group together.
 - **Done** marks a player green, then moves them to the bottom of their instrument list after one second, alphabetized with the other completed players. **Undo** returns them to the active list.
 - Secondary instrument listings are additional views of the same attendee, so status changes apply in both sections.
 - **Clear this session** removes current progress from this browser after a confirmation.

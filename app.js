@@ -23,6 +23,7 @@ function render(){
   document.querySelector('#event-title').textContent=state.title||'The room is yours.';
   document.querySelector('#event-date').textContent=state.event||'YOUR EVENT';
   for(const [instrument,nextId] of Object.entries(state.nextByInstrument))if(!state.attendees.some(a=>a.id===nextId&&a.instrument===instrument&&a.status!=='done'))delete state.nextByInstrument[instrument];
+  document.querySelector('#complete-next-button').disabled=!Object.entries(state.nextByInstrument).some(([instrument,nextId])=>state.attendees.some(a=>a.id===nextId&&a.instrument===instrument&&a.status!=='done'));
   document.querySelector('#show-secondary').checked=!!state.showSecondary;
   document.querySelector('#secondary-wrap').hidden=!state.showSecondary;
   document.querySelector('#primary-board-wrap').classList.toggle('has-secondary',!!state.showSecondary);
@@ -51,6 +52,7 @@ document.querySelector('#close-dialog').addEventListener('click',()=>dialog.clos
 document.querySelector('#cancel-dialog').addEventListener('click',()=>dialog.close());
 document.querySelector('#attendee-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),primary=f.get('instrument');const secondary=normalizeSecondary(f.get('secondary')||'','');state.attendees.push({id:id(),name:String(f.get('name')).trim(),primaryInstrument:primary,instrument:primary,secondary,source:f.get('source'),status:'waiting',late:true});save();render();e.currentTarget.reset();dialog.close();toast('Player added to the lineup')});
 document.querySelector('#show-secondary').addEventListener('change',e=>{state.showSecondary=e.target.checked;save();render()});
+document.querySelector('#complete-next-button').addEventListener('click',()=>{const selected=Object.entries(state.nextByInstrument).map(([instrument,playerId])=>state.attendees.find(a=>a.id===playerId&&a.instrument===instrument&&a.status!=='done')).filter(Boolean);if(!selected.length)return;for(const attendee of selected){attendee.status='done';attendee.doneAt=Date.now();attendee.doneSettled=false;delete state.nextByInstrument[attendee.instrument]}save();render();for(const attendee of selected)scheduleDone(attendee)});
 document.querySelector('#backup-button').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='jam-board-backup.json';link.click();URL.revokeObjectURL(link.href);toast('Backup downloaded')});
 document.querySelector('#import-button').addEventListener('click',()=>document.querySelector('#backup-file').click());
 document.querySelector('#backup-file').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!Array.isArray(parsed.attendees))throw new Error();Object.assign(state,parsed);save();render();toast('Backup restored')}catch{toast('That backup file could not be read')}e.target.value=''};reader.readAsText(file)});
