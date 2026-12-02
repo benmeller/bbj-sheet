@@ -12,7 +12,7 @@ This folder can be deployed as a static site to GitHub Pages, Cloudflare Pages, 
 
 ## Data and privacy
 
-The active session is saved in `localStorage` in the browser that is running the app. Refreshing the page keeps the session, but browser storage is device and browser specific; it does not sync across staff devices. Use **Export backup** and **Import backup** to carry the live state between browsers or save a copy. The app imports only first name, primary/secondary instruments, ticket source, event name, and checked-in status. It does not store last names, buyer details, email, mobile, order IDs, or payment information. Data stays in that browser and is not sent to the hosting provider by the app.
+The active session is saved in `localStorage` in the browser that is running the app. Refreshing the page keeps the session, but browser storage is device and browser specific; it does not sync across staff devices. Use **Export backup** and **Import backup** to carry the live state between browsers or save a copy. The app imports only first name, primary/secondary instruments, ticket source, event name, and checked-in status. It generates synthetic surnames locally to show a last initial; it never reads or stores attendee surnames, buyer details, email, mobile, order IDs, or payment information. Data stays in that browser and is not sent to the hosting provider by the app.
 
 Because this is a static app, browser data can be cleared by the user or browser. Export a backup if the session is important.
 
@@ -22,8 +22,8 @@ Use the CSV export from Humanitix. Rows marked `Checked in` are included when th
 
 ## Session controls
 
-- **Next** highlights one active player per primary instrument group, ready for the next round.
+- **Next** highlights one active player per instrument group; a player can only be selected in one group at a time.
 - **Mark all Next as done** completes the selected player in each instrument group together.
 - **Done** marks a player green for that instrument, then moves them to the bottom of that instrument list after one second, alphabetized with the other completed players. **Undo** returns them to the active list for that instrument.
-- Secondary instrument listings track their own Next and Done state. A green or yellow dot shows when that player has played or is up next on another instrument.
+- Secondary instrument listings track their own Next and Done state. A green or yellow dot shows when that player has played or is up next on another instrument. Both tables share one horizontal scroll area.
 - **Clear this session** removes current progress from this browser after a confirmation.
