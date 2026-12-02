@@ -22,7 +22,7 @@ Use the CSV export from Humanitix. Rows marked `Checked in` are included. The ap
 
 ## Session controls
 
-- **Set next** highlights one active player as Up next.
+- **Set next** highlights one active player per primary instrument group, ready for the next round. Vox and Horns are included in Other.
 - **Played** moves a player to the completed state; **Restore** brings them back.
 - Secondary instrument listings are additional views of the same attendee, so status changes apply in both sections.
 - **Clear this session** removes current progress from this browser after a confirmation.
