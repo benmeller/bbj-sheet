@@ -25,6 +25,7 @@ function render(){
   for(const [instrument,nextId] of Object.entries(state.nextByInstrument))if(!state.attendees.some(a=>a.id===nextId&&a.instrument===instrument&&a.status!=='done'))delete state.nextByInstrument[instrument];
   document.querySelector('#show-secondary').checked=!!state.showSecondary;
   document.querySelector('#secondary-wrap').hidden=!state.showSecondary;
+  document.querySelector('#primary-board-wrap').classList.toggle('has-secondary',!!state.showSecondary);
   board.innerHTML=renderColumns(state.attendees.filter(a=>!a.secondaryView),'primary');
   secondaryBoard.innerHTML=renderColumns(state.attendees.flatMap(a=>a.secondary.map(instrument=>({...a,instrument,secondaryView:true}))),'secondary');
   document.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>act(button.dataset.action,button.dataset.id)));
