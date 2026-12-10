@@ -2,3 +2,4 @@
 *.numbers
 *.csv
 jam-board-backup.json
+data/*
